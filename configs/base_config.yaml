@@ -1,2 +1,2 @@
-dataset_name: 'cld-dataset'
+dataset_name: 'cassava-leaf-disease-classification'
 seed: 42
