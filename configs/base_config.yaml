@@ -1,2 +1,26 @@
 dataset_name: 'cassava-leaf-disease-classification'
+
 seed: 42
+
+dataset:
+  train_csv: artifacts/train.csv
+  val_csv: artifacts/validation.csv
+  test_csv: artifacts/test.csv
+  image_size: 224
+  eval_resize_size: 256
+  augmentation:
+    random_horizontal_flip: 0.5
+    random_rotation: 10
+
+model:
+  name: mobilenet_v3_large
+  pretrained: true
+
+training:
+  epochs: 5
+  batch_size: 32
+  num_workers: 4
+  optimizer: adam
+  learning_rate: 0.0003
+#    weight_decay: 0.0001
+#    sampler: shuffle
