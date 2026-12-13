@@ -81,7 +81,7 @@ def plot_training_metrics(metrics, save_path):
     plt.tight_layout()
     # Display the plots
     plt.show()
-    fig.savefig(os.path.join(save_path, 'results.png'))
+    # fig.savefig(os.path.join(save_path, 'results.png'))
 
 
 def calculate_per_class_accuracy(model, data_loader, class_names, device):
