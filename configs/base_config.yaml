@@ -17,7 +17,7 @@ model:
   pretrained: true
 
 training:
-  epochs: 1
+  epochs: 10
   batch_size: 32
   num_workers: 4
   optimizer: adam
@@ -26,4 +26,6 @@ training:
 #    sampler: shuffle
 
 meta:
-  tags: []
+  run_name: baseline-seed42
+  tags:
+    version: 'baseline'

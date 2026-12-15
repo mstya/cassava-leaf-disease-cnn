@@ -26,13 +26,14 @@ def get_git_info():
         "git_dirty": str(dirty)
     }
 
-def start_experiment(config_path, experiment_name):
-    config = read_yaml(config_path)
+def start_experiment(config_path, config, experiment_name):
+    # config = read_yaml(config_path)
+
 
     mlflow.set_tracking_uri("http://127.0.0.1:5000")
     mlflow.set_experiment(experiment_name)
 
-    run = mlflow.start_run()
+    run = mlflow.start_run(run_name=config['meta']['run_name'])
 
     mlflow.log_params({
         "model_name": config["model"]["name"],
@@ -44,7 +45,7 @@ def start_experiment(config_path, experiment_name):
         "seed": config["seed"],
     })
 
-    mlflow.set_tags(get_git_info())
+    mlflow.set_tags(dict(get_git_info(), **config['meta']['tags']))
 
     mlflow.log_artifact(config_path)
 
