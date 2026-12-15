@@ -120,7 +120,7 @@ def calculate_confusion_matrix(model, data_loader, num_classes, device):
     return matrix
 
 
-def plot_confusion_matrix(matrix, class_names):
+def plot_confusion_matrix(matrix, class_names, save_dir):
     normalized_matrix = matrix.float() / matrix.sum(dim=1, keepdim=True)
 
     fig, ax = plt.subplots(figsize=(10, 8))
@@ -141,3 +141,4 @@ def plot_confusion_matrix(matrix, class_names):
 
     plt.tight_layout()
     plt.show()
+    pls.savefig(f"{save_dir}/confusion_matrix.png")
