@@ -17,7 +17,7 @@ model:
   pretrained: true
 
 training:
-  epochs: 10
+  epochs: 1
   batch_size: 32
   num_workers: 4
   optimizer: adam

@@ -2,6 +2,7 @@ import os
 
 import matplotlib.ticker as mticker
 import torch
+import seaborn as sns
 from matplotlib import pyplot as plt
 
 
@@ -142,3 +143,12 @@ def plot_confusion_matrix(matrix, class_names, save_dir):
     plt.tight_layout()
     plt.show()
     pls.savefig(f"{save_dir}/confusion_matrix.png")
+
+def plot_heatmap(conf_matrix, save_path):
+    sns_plot = sns.heatmap(conf_matrix, annot=True, fmt='d', cmap='Greens', annot_kws={'fontsize': 14})
+    plt.ylabel('GT')
+    plt.xlabel('Predictions')
+    plt.title('Confusion matrix', pad=15)
+    sns_plot.figure.savefig(save_path)
+    plt.close(sns_plot.figure)
+    return sns_plot
