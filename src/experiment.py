@@ -2,8 +2,12 @@ import mlflow
 import yaml
 import subprocess
 import hashlib
+import torch
 
 from pathlib import Path
+
+from pyarrow.lib import Array
+
 from src.config_helpers import read_yaml
 
 def get_git_info():
@@ -44,12 +48,11 @@ def start_experiment(config_path, config, experiment_name):
     })
 
     mlflow.set_tags(dict(get_git_info(), **config['meta']['tags']))
-
     mlflow.log_artifact(config_path)
 
     return run, config
 
-def save_hashes(checkpoint_dir, image_hash_path):
+def record_hashes(checkpoint_dir, image_hash_path):
     for name in ("best", "last"):
         checkpoint_path = checkpoint_dir / f"{name}.pt"
         with checkpoint_path.open("rb") as file:
@@ -60,25 +63,37 @@ def save_hashes(checkpoint_dir, image_hash_path):
         images_hash = text_file.readline()
         mlflow.log_param(f"images_hash_sha256", images_hash)
 
-def record_epoch_metrics():
+def record_epoch_metrics(train_res, val_res, precision, recall, f1, epoch):
     mlflow.log_metrics({
-        "train_loss": train_loss,
-        "train_accuracy": train_accuracy,
-        "val_loss": val_loss,
-        "val_accuracy": val_accuracy,
+        "train_loss": train_res['train_loss'],
+        "train_accuracy": train_res['train_accuracy'],
+        "val_loss": val_res['val_loss'],
+        "val_accuracy": val_res['val_accuracy'],
         "precision": precision.mean(),
         "recall": recall.mean(),
         "f1": f1.mean(),
-    },
-        step=epoch + 1,
+        },
+        step=epoch
     )
+
+def record_epoch_table(class_labels, precision: Array, recall: Array, f1: Array, support: Array, epoch):
     mlflow.log_table({
-        "class": list(class_labels),
-        "precision": precision.tolist(),
-        "recall": recall.tolist(),
-        "f1": f1.tolist(),
-        "support": support.tolist(),
-        'epoch': epoch + 1,
-    },
+        "class": class_labels,
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+        "support": support,
+        'epoch': epoch,
+        },
         artifact_file="validation/per_class_metrics.json",
     )
+
+def save_checkpoint(epoch, val_res, model, optimizer, checkpoint_path):
+    checkpoint = {
+        "epoch": epoch,
+        "val_accuracy": val_res['val_accuracy'],
+        "model_state_dict": model.state_dict(),
+        "optimizer_state_dict": optimizer.state_dict(),
+    }
+    torch.save(checkpoint, checkpoint_path)
+    return checkpoint
