@@ -88,6 +88,12 @@ def record_epoch_table(class_labels, precision: Array, recall: Array, f1: Array,
         artifact_file="validation/per_class_metrics.json",
     )
 
+def record_final_metrics(best_epoch, best_val_accuracy):
+    mlflow.log_metrics({
+        "best_epoch": best_epoch,
+        "best_val_accuracy": best_val_accuracy,
+    })
+
 def save_checkpoint(epoch, val_res, model, optimizer, checkpoint_path):
     checkpoint = {
         "epoch": epoch,
@@ -97,3 +103,7 @@ def save_checkpoint(epoch, val_res, model, optimizer, checkpoint_path):
     }
     torch.save(checkpoint, checkpoint_path)
     return checkpoint
+
+def upload_checkpoints(last_path, best_path):
+    mlflow.log_artifact(last_path)
+    mlflow.log_artifact(best_path)
