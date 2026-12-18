@@ -63,7 +63,7 @@ def record_hashes(checkpoint_dir, image_hash_path):
         images_hash = text_file.readline()
         mlflow.log_param(f"images_hash_sha256", images_hash)
 
-def record_epoch_metrics(train_res, val_res, precision, recall, f1, epoch):
+def record_epoch_metrics(train_res, val_res, precision, recall, f1, epoch, weighted_precision, weighted_recall, weighted_f1):
     mlflow.log_metrics({
         "train_loss": train_res['train_loss'],
         "train_accuracy": train_res['train_accuracy'],
@@ -72,6 +72,9 @@ def record_epoch_metrics(train_res, val_res, precision, recall, f1, epoch):
         "precision": precision.mean(),
         "recall": recall.mean(),
         "f1": f1.mean(),
+        "weighted_precision": weighted_precision,
+        'weighted_recall': weighted_recall,
+        'weighted_f1': weighted_f1
         },
         step=epoch
     )
