@@ -144,8 +144,16 @@ def plot_confusion_matrix(matrix, class_names, save_dir):
     plt.show()
     pls.savefig(f"{save_dir}/confusion_matrix.png")
 
-def plot_heatmap(conf_matrix, save_path, fmt='d', fontsize=14):
-    sns_plot = sns.heatmap(conf_matrix, annot=True, fmt=fmt, cmap='Greens', annot_kws={'fontsize': fontsize})
+def plot_heatmap(conf_matrix, save_path, fmt='d', fontsize=14, tick_labels=[]):
+    fig = plt.gcf()  # Get the current figure
+    fig.set_size_inches(18, 8)  # Set the size in inches
+    sns_plot = sns.heatmap(conf_matrix,
+                           annot=True,
+                           fmt=fmt,
+                           cmap='Greens',
+                           annot_kws={'fontsize': fontsize},
+                           xticklabels=tick_labels,
+                           yticklabels=tick_labels)
     plt.ylabel('GT')
     plt.xlabel('Predictions')
     plt.title('Confusion matrix', pad=15)
