@@ -40,3 +40,90 @@ Next steps
 - [ ] Compare predictions across different architectures.
 - [ ] Evaluate prediction stability under test-time augmentation.
 - [ ] Investigate potential label noise using Cleanlab.
+
+-------
+
+# EA-002 — Error analysis for CBB -> Healthy
+* Status: Under investigation
+* Model: MobileNetV3 Large
+* Dataset: Validation
+* Source: 07_label_noise_analysis.ipynb
+
+## Observation
+The baseline model frequently misclassifies Cassava Bacterial Blight (CBB) as Healthy.
+There is no high-confidense predictions.
+
+## Visual inspection
+After manual investigation of the problematic images I can see that there are a bunch of incorrectly lables images with class Healthy. 
+
+## Evidence
+| Metric                                                 | Value  |
+|--------------------------------------------------------|--------|
+| Total CBB samples                                      | 163    |
+| CBB misclassified as Healthy                               | 31     |
+| CBB → Healthy misclassification rate                       | ~19% |
+| An example of image which was labeled as Healthy, althouth it has to be labeled as CBB | [4200872179.jpg](./images/4200872179.jpg)  |
+
+## Hypotheses
+- H1. Incorrectly labeled images lead to poor classification results for the CBB/Health class.
+
+## Decision
+Fix problematic annotations for images with a diseases.
+There is a need to investigate the correctly classified images for Healthy class in general because Conf Matrix shows that there is a lot of incorrect predictions for this class.
+
+-------
+
+# EA-003 - Error analysis for class Healthy
+not healthy
+2818838950.jpg
+2529607609.jpg
+2720327144.jpg
+3773184372.jpg
+2061741988.jpg
+3688735381.jpg
+4228732666.jpg
+1101409116.jpg
+2299892623.jpg
+1738379259.jpg
+2513639394.jpg
+711729648.jpg
+2391557874.jpg
+970946808.jpg
+1982908964.jpg
+2185298493.jpg
+2398306504.jpg
+2116832558.jpg
+1267671444.jpg
+4288246700.jpg
+2003348266.jpg
+
+small signs of disease
+56135051.jpg
+884612746.jpg
+347499278.jpg
+4082420465.jpg
+1970877091.jpg
+82290706.jpg
+1695184578.jpg
+147932460.jpg
+1735838200.jpg
+1623680984.jpg
+1098184586.jpg
+1586262485.jpg
+686071324.jpg
+4190467935.jpg
+1729891245.jpg
+388808106.jpg
+
+leaves with cuts
+4075237855.jpg
+432656934.jpg
+2504430507.jpg
+
+mix of healhy and sick leaves
+147932460.jpg
+3931881539.jpg
+3428113072.jpg
+
+hard to classify
+2282957832.jpg
