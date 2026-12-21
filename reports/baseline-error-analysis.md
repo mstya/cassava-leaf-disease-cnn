@@ -1,7 +1,7 @@
 # EA-001 — High-confidence CGM misclassifications
 * Status: Under investigation
 * Model: MobileNetV3 Large
-* Dataset: Validation
+* Dataset: cassava-leaf-disease-classification, v1, Validation split
 * Source: 07_label_noise_analysis.ipynb
 
 ## Observation
@@ -46,7 +46,7 @@ Next steps
 # EA-002 — Error analysis for CBB -> Healthy
 * Status: Under investigation
 * Model: MobileNetV3 Large
-* Dataset: Validation
+* Dataset: cassava-leaf-disease-classification, v1, Validation split
 * Source: 07_label_noise_analysis.ipynb
 
 ## Observation
@@ -74,56 +74,66 @@ There is a need to investigate the correctly classified images for Healthy class
 -------
 
 # EA-003 - Error analysis for class Healthy
-not healthy
-2818838950.jpg
-2529607609.jpg
-2720327144.jpg
-3773184372.jpg
-2061741988.jpg
-3688735381.jpg
-4228732666.jpg
-1101409116.jpg
-2299892623.jpg
-1738379259.jpg
-2513639394.jpg
-711729648.jpg
-2391557874.jpg
-970946808.jpg
-1982908964.jpg
-2185298493.jpg
-2398306504.jpg
-2116832558.jpg
-1267671444.jpg
-4288246700.jpg
-2003348266.jpg
+* Status: Under investigation
+* Model: MobileNetV3 Large
+* Dataset: cassava-leaf-disease-classification, v1, Validation split
+* Source: 07_label_noise_analysis.ipynb
 
-small signs of disease
-56135051.jpg
-884612746.jpg
-347499278.jpg
-4082420465.jpg
-1970877091.jpg
-82290706.jpg
-1695184578.jpg
-147932460.jpg
-1735838200.jpg
-1623680984.jpg
-1098184586.jpg
-1586262485.jpg
-686071324.jpg
-4190467935.jpg
-1729891245.jpg
-388808106.jpg
+## Observation
+Huge majority of Healthy images classified incorrectly. 
+
+## Visual inspection
+There are images of Healthy class which has an obvious signs of disease. Also there is an images which have small signs of disease. And images which has a healthy and not healthy leaves. Also there are several images which has a damage like cutted leaves.
+Not healthy images:
+[2818838950.jpg](../data/cassava-leaf-disease-classification/train_images/2818838950.jpg)
+[2529607609.jpg](../data/cassava-leaf-disease-classification/train_images/2529607609.jpg)
+[2720327144.jpg](../data/cassava-leaf-disease-classification/train_images/2720327144.jpg)
+[3773184372.jpg](../data/cassava-leaf-disease-classification/train_images/3773184372.jpg)
+[2061741988.jpg](../data/cassava-leaf-disease-classification/train_images/2061741988.jpg)
+[3688735381.jpg](../data/cassava-leaf-disease-classification/train_images/3688735381.jpg)
+[4228732666.jpg](../data/cassava-leaf-disease-classification/train_images/4228732666.jpg)
+[1101409116.jpg](../data/cassava-leaf-disease-classification/train_images/1101409116.jpg)
+[2299892623.jpg](../data/cassava-leaf-disease-classification/train_images/2299892623.jpg)
+[1738379259.jpg](../data/cassava-leaf-disease-classification/train_images/1738379259.jpg)
+[2513639394.jpg](../data/cassava-leaf-disease-classification/train_images/2513639394.jpg)
+[711729648.jpg](../data/cassava-leaf-disease-classification/train_images/711729648.jpg)
+[2391557874.jpg](../data/cassava-leaf-disease-classification/train_images/2391557874.jpg)
+[970946808.jpg](../data/cassava-leaf-disease-classification/train_images/970946808.jpg)
+[1982908964.jpg](../data/cassava-leaf-disease-classification/train_images/1982908964.jpg)
+[2185298493.jpg](../data/cassava-leaf-disease-classification/train_images/2185298493.jpg)
+[2398306504.jpg](../data/cassava-leaf-disease-classification/train_images/2398306504.jpg)
+[2116832558.jpg](../data/cassava-leaf-disease-classification/train_images/2116832558.jpg)
+[1267671444.jpg](../data/cassava-leaf-disease-classification/train_images/1267671444.jpg)
+[4288246700.jpg](../data/cassava-leaf-disease-classification/train_images/4288246700.jpg)
+[2003348266.jpg](../data/cassava-leaf-disease-classification/train_images/2003348266.jpg)
+
+Small signs of disease:
+[56135051.jpg](../data/cassava-leaf-disease-classification/train_images/56135051.jpg)
+[884612746.jpg](../data/cassava-leaf-disease-classification/train_images/884612746.jpg)
+[347499278.jpg](../data/cassava-leaf-disease-classification/train_images/347499278.jpg)
+[4082420465.jpg](../data/cassava-leaf-disease-classification/train_images/4082420465.jpg)
+[1970877091.jpg](../data/cassava-leaf-disease-classification/train_images/1970877091.jpg)
+[82290706.jpg](../data/cassava-leaf-disease-classification/train_images/82290706.jpg)
+[1695184578.jpg](../data/cassava-leaf-disease-classification/train_images/1695184578.jpg)
+[147932460.jpg](../data/cassava-leaf-disease-classification/train_images/147932460.jpg)
+[1735838200.jpg](../data/cassava-leaf-disease-classification/train_images/1735838200.jpg)
+[1623680984.jpg](../data/cassava-leaf-disease-classification/train_images/1623680984.jpg)
+[1098184586.jpg](../data/cassava-leaf-disease-classification/train_images/1098184586.jpg)
+[1586262485.jpg](../data/cassava-leaf-disease-classification/train_images/1586262485.jpg)
+[686071324.jpg](../data/cassava-leaf-disease-classification/train_images/686071324.jpg)
+[4190467935.jpg](../data/cassava-leaf-disease-classification/train_images/4190467935.jpg)
+[1729891245.jpg](../data/cassava-leaf-disease-classification/train_images/1729891245.jpg)
+[388808106.jpg](../data/cassava-leaf-disease-classification/train_images/388808106.jpg)
 
 leaves with cuts
-4075237855.jpg
-432656934.jpg
-2504430507.jpg
+[4075237855.jpg](../data/cassava-leaf-disease-classification/train_images/4075237855.jpg)
+[432656934.jpg](../data/cassava-leaf-disease-classification/train_images/432656934.jpg)
+[2504430507.jpg](../data/cassava-leaf-disease-classification/train_images/2504430507.jpg)
 
 mix of healhy and sick leaves
-147932460.jpg
-3931881539.jpg
-3428113072.jpg
+[147932460.jpg](../data/cassava-leaf-disease-classification/train_images/147932460.jpg)
+[3931881539.jpg](../data/cassava-leaf-disease-classification/train_images/3931881539.jpg)
+[3428113072.jpg](../data/cassava-leaf-disease-classification/train_images/3428113072.jpg)
 
 hard to classify
-2282957832.jpg
+[2282957832.jpg](../data/cassava-leaf-disease-classification/train_images/2282957832.jpg)
