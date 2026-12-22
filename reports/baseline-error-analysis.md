@@ -83,7 +83,7 @@ There is a need to investigate the correctly classified images for Healthy class
 Huge majority of Healthy images classified incorrectly. 
 
 ## Visual inspection
-There are images of Healthy class which has an obvious signs of disease. Also there is an images which have small signs of disease. And images which has a healthy and not healthy leaves. Also there are several images which has a damage like cutted leaves.
+There are images of Healthy class which has an obvious signs of disease. Also there is an images which have small signs of disease. And images which has a healthy and not healthy leaves. Also there are several images which has a damage like cutted leaves. Most of issues of class CBB, but other also can be noticed.
 Not healthy images:
 [2818838950.jpg](../data/cassava-leaf-disease-classification/train_images/2818838950.jpg)
 [2529607609.jpg](../data/cassava-leaf-disease-classification/train_images/2529607609.jpg)
@@ -137,3 +137,10 @@ mix of healhy and sick leaves
 
 hard to classify
 [2282957832.jpg](../data/cassava-leaf-disease-classification/train_images/2282957832.jpg)
+
+## Hypotheses
+- H1. Incorrectly labeled images lead to poor classification results for the Health class.
+
+## Decision
+First all there is need to exclude all the problematic images from training and compare the result on validation split.
+Next step will be fix labels for class CBB, because this class it the most obvious when comparing to other.

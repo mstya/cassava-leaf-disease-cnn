@@ -7,4 +7,4 @@ MlFlow setup:
 * mlflow server --port 5000
 
 Fiftyone:
-* lost host and default port http://localhost:5151/
+* local host and default port http://localhost:5151/
