@@ -26,6 +26,6 @@ training:
 #    sampler: shuffle
 
 meta:
-  run_name: baseline-seed42
+  run_name: Removed mislabeled images for Healthy class from Train split
   tags:
     version: 'baseline'
