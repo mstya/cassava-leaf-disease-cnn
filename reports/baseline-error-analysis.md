@@ -142,5 +142,46 @@ hard to classify
 - H1. Incorrectly labeled images lead to poor classification results for the Health class.
 
 ## Decision
-First all there is need to exclude all the problematic images from training and compare the result on validation split.
+First all there is need to exclude all the problematic images from training and compare the result on validation split. This images will be marked as "cbb".
 Next step will be fix labels for class CBB, because this class it the most obvious when comparing to other.
+
+# Result details
+New model was trained on the same split of images without "cbb" images. Validation split is the same.
+Total val count: 3210
+CBB images count in train split: 330
+CBB images count in val split: 53
+Train split: [train_without_cbb.csv](../artifacts/train_without_cbb.csv)
+MlFlow runs: 
+- baseline: d3dfa97027d94453b87a5faea72c2f88
+- cbb filtered: 8d778fb1ab6d4729956e6fe52abf0c86
+Seed 42
+Best epoch: 9
+
+| Model                 | TP for orig labels | TP for audited labels | Change |
+| ----------------------|--------------------|-----------------------|--------|
+| Baseline              | 2786 (86.79%)      | 2767 (86.19%)         | -19 TP |
+| Filtered train.       | 2777 (86.51%)      | 2785 (86.76%)         | +8 TP  |
+
+Metrics comparison for class CBB
+
+| Metric | Baseline | Filtered train | Baseline reviewed | Filtered train reviewed |
+|--------|----------|----------------|-------------------|-------------------------|
+| TP     | 105      | 109            | 118               | 132                     |
+| FN     | 58       | 54             | 98                | 84                      |
+| FP     | 66       | 87             | 53                | 64                      |
+| P      | 0.614    | 0.556          | 0.690             | 0.673                   |
+| R      | 0.644    | 0.668          | 0.546             | 0.611                   |
+| F1     | 0.628    | 0.607          | 0.609             | 0.640                   |
+
+Metrics comparison for class Healthy
+
+| Metric | Baseline | Filtered train | Baseline reviewed | Filtered train reviewed |
+|--------|----------|----------------|-------------------|-------------------------|
+| TP     | 283      | 230            | 251               | 215                     |
+| FN     | 104      | 157            | 83                | 119                     |
+| FP     | 125      | 69             | 157               | 84                      |
+| P      | 0.693    | 0.769          | 0.615             | 0.719                   |
+| R      | 0.731    | 0.594          | 0.751             | 0.643                   |
+| F1     | 0.711    | 0.670          | 0.676             | 0.679                   |
+
+Since the F1 for CBB class has improved, the next step will be to retrain the model on a fixed labels.

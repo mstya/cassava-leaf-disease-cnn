@@ -7,11 +7,11 @@ class ImageClassificationDataset(Dataset):
     def __init__(self, csv_file, transform=None, image_names_to_exclude = None):
         self.data = pd.read_csv(csv_file)
 
-        print(self.data.head())
-        print(len(self.data))
+        # print(self.data.head())
+        # print(len(self.data))
         if not image_names_to_exclude is None:
             self.data = self.data[~self.data['filepath'].isin(image_names_to_exclude)]
-        print(len(self.data))
+        # print(len(self.data))
 
         self.transform = transform
 

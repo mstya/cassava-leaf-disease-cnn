@@ -1,4 +1,4 @@
-dataset_name: 'cassava-leaf-disease-classification'
+dataset_name: 'cassava-leaf-disease-classification-v2'
 
 seed: 42
 
@@ -28,4 +28,4 @@ training:
 meta:
   run_name: Removed mislabeled images for Healthy class from Train split
   tags:
-    version: 'baseline'
+    version: 'v3-fixed-cbb-healthy-labels'
