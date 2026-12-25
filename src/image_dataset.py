@@ -4,8 +4,8 @@ from torch.utils.data import Dataset
 
 class ImageClassificationDataset(Dataset):
 
-    def __init__(self, csv_file, transform=None, image_names_to_exclude = None):
-        self.data = pd.read_csv(csv_file)
+    def __init__(self, train_df, transform=None, image_names_to_exclude = None):
+        self.data = train_df
 
         # print(self.data.head())
         # print(len(self.data))
