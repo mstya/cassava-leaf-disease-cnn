@@ -74,9 +74,9 @@ There is a need to investigate the correctly classified images for Healthy class
 -------
 
 # EA-003 - Error analysis for class Healthy
-* Status: Under investigation
+* Status: Done
 * Model: MobileNetV3 Large
-* Dataset: cassava-leaf-disease-classification, v1, Validation split
+* Dataset: cassava-leaf-disease-classification, Validation split
 * Source: 07_label_noise_analysis.ipynb
 
 ## Observation
@@ -185,3 +185,127 @@ Metrics comparison for class Healthy
 | F1     | 0.711    | 0.670          | 0.676             | 0.679                   |
 
 Since the F1 for CBB class has improved, the next step will be to retrain the model on a fixed labels.
+
+-------
+
+# EA-004 - Fix for labels applied
+
+Metrics comparison for class CBB
+
+| Metric | Baseline | Filtered train | Baseline reviewed | Filtered train reviewed | CBB/Healthy label fixes |
+|--------|----------|----------------|-------------------|-------------------------|-------------------------|
+| TP     | 105      | 109            | 118               | 132                     | 124                     |
+| FN     | 58       | 54             | 98                | 84                      | 88                      |
+| FP     | 66       | 87             | 53                | 64                      | 45                      |
+| P      | 0.614    | 0.556          | 0.690             | 0.673                   | 0.733                   |
+| R      | 0.644    | 0.668          | 0.546             | 0.611                   | 0.584                   |
+| F1     | 0.628    | 0.607          | 0.609             | 0.640                   | 0.650                   |
+
+Model metrics for class Healthy
+
+| Metric | Baseline | Filtered train | Baseline reviewed | Filtered train reviewed | CBB/Healthy label fixes |
+|--------|----------|----------------|-------------------|-------------------------|-------------------------|
+| TP     | 283      | 230            | 251               | 215                     | 246                     |   
+| FN     | 104      | 157            | 83                | 119                     | 91                      |
+| FP     | 125      | 69             | 157               | 84                      | 110                     |
+| P      | 0.693    | 0.769          | 0.615             | 0.719                   | 0.691                   | 
+| R      | 0.731    | 0.594          | 0.751             | 0.643                   | 0.729                   | 
+| F1     | 0.711    | 0.670          | 0.676             | 0.679                   | 0.709                   | 
+
+## Observation
+- For class Heathly there were 11 incorrect predictions with class CBB, 10 of them on wilted leaves where quite hard to determine a correct class.
+- For class CBB there are 38 sample of incorrect predictions with class Healthy. Most of them are correct sick leaves with CBB. Some of them has wilted leaves whre hard to classify.
+- For CBB there are images which contains mix of bot wilted and green leaves with CBB or normal.
+
+## CBB–Healthy confusion by wilted foliage
+
+The relabelled model (MLflow run `67926361c9df4a56ada9629035aa0222`, best checkpoint at epoch 5) was evaluated on the 3210-image validation split using the GT from `validation.csv`. The FiftyOne tag `wilted` marks images containing wilted foliage, including mixed images. The audit tagged 151 validation images (4.70%). Each rate divides the number of errors in that direction by all validation images in the same GT class and tag group.
+
+| GT → prediction | With `wilted` | Without `wilted` |
+|-----------------|---------------|------------------|
+| Healthy → CBB | 10 / 42 (23.81%) | 1 / 295 (0.34%) |
+| CBB → Healthy | 17 / 109 (15.60%) | 21 / 103 (20.39%) |
+
+- **Healthy → CBB.** The error was more frequent in images tagged `wilted`. This group accounted for 10 of the 11 errors in this direction.
+- **CBB → Healthy.** The error rate was lower in images tagged `wilted` (15.60% vs. 20.39%). Both comparisons describe associations on this validation split.
+
+[Notebook calculation](../notebooks/07_label_noise_analysis.ipynb)
+
+-------
+
+# EA-005 - Train the model without wilted+ungradable images.
+
+## Current Analisys of wilted and ungradable images
+| GT	  | wilted | ungradable	| wilted %|
+|---------|--------|------------|---------|
+| CBB.    |	172    | 20         | 11,63%  |
+| Healthy |	71	   | 57         | 80,28%  |
+
+Compare the model without wilted+ungradable images with the last trained on a fixed labels
+
+For CBB class:
+| Metric | CBB/Healthy label fixes | CBB/Healthy label fixes with filtered wilted+ungradable images |
+|--------|-------------------------|----------------------------------------------------------------|
+| TP     | 124                     | 128                                                            |
+| FN     | 88                      | 84                                                             |
+| FP     | 45                      | 52                                                             |
+| P      | 0.733                   | 0.7111                                                         |   
+| R      | 0.584                   | 0.6038                                                         |  
+| F1     | 0.650                   | 0.6531                                                         |
+
+For Healthy class:
+| Metric | CBB/Healthy label fixes | CBB/Healthy label fixes with filtered wilted+ungradable images |
+|--------|-------------------------|----------------------------------------------------------------|
+| TP     | 246                     | 236                                                            |
+| FN     | 91                      | 101                                                            |
+| FP     | 110                     | 95                                                             |
+| P      | 0.691                   | 0.7130                                                         |   
+| R      | 0.729                   | 0.7003                                                         |  
+| F1     | 0.709                   | 0.7066                                                         |
+
+Compare the model without wilted+ungradable only for CBB images with the last trained on a fixed labels
+
+For CBB class:
+| Metric | CBB/Healthy label fixes | CBB with filtered wilted+ungradable images |
+|--------|-------------------------|----------------------------------------------------------------|
+| TP     | 124                     | 138                                                            |
+| FN     | 88                      | 74                                                             |
+| FP     | 45                      | 74                                                             |
+| P      | 0.733                   | 0.650                                                          |   
+| R      | 0.584                   | 0.650                                                          |  
+| F1     | 0.650                   | 0.650                                                          |
+
+For Healthy class:
+| Metric | CBB/Healthy label fixes | CBB with filtered wilted+ungradable images.                    |
+|--------|-------------------------|----------------------------------------------------------------|
+| TP     | 246                     | 261                                                            |
+| FN     | 91                      | 76                                                             |
+| FP     | 110                     | 146                                                            |
+| P      | 0.691                   | 0.641                                                          |   
+| R      | 0.729                   | 0.774                                                          |  
+| F1     | 0.709                   | 0.701                                                          |
+
+## Reference run before further Healthy-to-CBB relabelling
+
+The CBB-only exclusion run kept the 27 Healthy training images tagged both `wilted` and `ungradable` and excluded the 15 CBB images with both tags. The resulting train loader contained 14,962 images. The comparison uses the same 3,210 validation images and each run's checkpoint selected by validation accuracy.
+
+| Run | MLflow run ID | Best epoch | Val accuracy | Macro F1 |
+|-----|---------------|------------|--------------|----------|
+| CBB/Healthy label fixes | `67926361c9df4a56ada9629035aa0222` | 5 | 86.32% | 0.7630 |
+| Excluded wilted and ungradable from CBB and Healthy | `1df973f21ecf4aedb44d5040fb45de9c` | 6 | 86.67% | 0.7669 |
+| Excluded wilted and ungradable from CBB only | `5e555d5e4842456a824c931353a03c64` | 10 | 86.32% | 0.7601 |
+
+Compared with the label-fix run, the CBB-only exclusion run increased CBB recall from 0.5849 to 0.6509 and Healthy recall from 0.7300 to 0.7745. Precision fell for both classes. CBB F1 stayed at 0.6509 to four decimal places, and Healthy F1 fell from 0.7100 to 0.7016.
+
+### Manual review of wilted validation images
+
+| GT | Wilted images reviewed | Correct predictions | Predictions as the other class in the pair |
+|----|------------------------|---------------------|-------------------------------------------|
+| CBB | 22 | 18 | 1 as Healthy |
+| Healthy | 16 | 8 | 5 as CBB |
+
+These counts describe the manually reviewed images. The earlier wilted audit used a different set of tagged images, so the rates are reported separately. In the Healthy images, the cause of yellowing was unclear and clear disease symptoms were absent. In the reviewed CBB images, yellow foreground leaves showed visible symptoms, and some green background leaves also showed CBB symptoms. When several plants appeared in a frame, it was unclear which plant the dataset label referred to.
+
+### Decision
+
+Conclude the wilted audit here. In the next train run, apply `Healthy → CBB` only to images with clear CBB symptoms and keep the CBB-only exclusion rule. Use the same validation split and compare CBB and Healthy precision, recall, F1, and errors in both directions with run `5e555d5e4842456a824c931353a03c64`. Continue with error analysis for the other classes after that comparison.
