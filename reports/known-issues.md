@@ -23,3 +23,5 @@
 
     * Need to fix label
     * Need to take a look at predictions for CMD-Healthy.
+
+* Fixed single label for Healthy. Macro F1 0.77091 -> 0.7794. Healthy class looks better.

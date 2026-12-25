@@ -26,6 +26,6 @@ training:
 #    sampler: shuffle
 
 meta:
-  run_name: Fixed label noise in Healthy (seed 42)
+  run_name: Fixed cbb image label
   tags:
-    version: 'v6-filter-wilted-and-ungradable-for-cbb-seed42'
+    version: 'v8'
