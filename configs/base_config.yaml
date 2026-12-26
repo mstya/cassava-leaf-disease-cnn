@@ -26,6 +26,6 @@ training:
 #    sampler: shuffle
 
 meta:
-  run_name: Fixed cbb image label
+  run_name: Fixed CMD image in Healthy
   tags:
-    version: 'v8'
+    version: 'v9'
