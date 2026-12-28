@@ -26,6 +26,6 @@ training:
 #    sampler: shuffle
 
 meta:
-  run_name: Fixed CMD image in Healthy
+  run_name: Fixed CMD image in Healthy 2
   tags:
-    version: 'v9'
+    version: 'v10'
