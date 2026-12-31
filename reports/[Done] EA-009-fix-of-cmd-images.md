@@ -42,7 +42,7 @@ F1 improved a bit.
 | F1     | 0.767    | 0.769     |
 
 Metrics for class CBB
-| Metric | model V8 | model V9 |
+| Metric | model V9 | model V10 |
 |--------|----------|----------|
 | TP     | 164      | 142      |
 | FN     | 49       | 71       |
@@ -52,7 +52,7 @@ Metrics for class CBB
 | F1     | 0.738    | 0.681    |
 
 Metrics for class Healthy
-| Metric | model V8 | model V9 |
+| Metric | model V9 | model V10 |
 |--------|----------|----------|
 | TP     | 226      | 231      |
 | FN     | 108      | 102      |
@@ -76,6 +76,7 @@ After checking the prediction on validation split, there is a bunch of mislabled
 - [69869891.jpg](../data/cassava-leaf-disease-classification/train_images/69869891.jpg)
 - [90670123.jpg](../data/cassava-leaf-disease-classification/train_images/90670123.jpg)
 All the images marked as to_cmd
+Moved to EA-011
 
 ## Desicion
 Continue fixing labels before any futher improvements

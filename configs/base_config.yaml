@@ -26,6 +26,6 @@ training:
 #    sampler: shuffle
 
 meta:
-  run_name: Fixed CMD image in Healthy 2
+  run_name: Fixed CGM image in Healthy [EA-007]
   tags:
-    version: 'v10'
+    version: 'v15'

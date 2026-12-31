@@ -1,6 +1,6 @@
 # EA-006 — Fix CDM images in Healthy class
-Dataset: 51-cassava-leaf-disease-classification-v2-20261226-125948
-Model: 325206d4f03f4a6eb05ee08df69b7b92
+Train Dataset: 51-cassava-leaf-disease-classification-v2-20261226-125948
+Result Model: 325206d4f03f4a6eb05ee08df69b7b92
 
 ## Observation
 Current CM show us 27 FP for Healthy-CDM classes.
